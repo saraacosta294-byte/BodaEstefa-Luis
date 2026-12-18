@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estefanía &amp; Luis Gabriel | 20 de Febrero 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (caligrafía), Cormorant Garamond (editorial), Montserrat (limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              night: {
+                deep: '#140a24',
+                mid: '#1e0f38',
+                light: '#2b164d',
+              },
+              gold: {
+                light: '#f5d88e',
+                DEFAULT: '#e8c87d',
+                dark: '#c9a14a',
+              },
+              lavender: {
+                light: '#b39ddb',
+                DEFAULT: '#9575cd',
+              },
+            },
+            fontFamily: {
+              script: ['"Great Vibes"', 'cursive'],
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Montserrat"', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <style>
+    /* Fondo principal celestial */
+    body {
+      background: radial-gradient(circle at 50% 15%, #2b164d 0%, #1e0f38 42%, #140a24 100%);
+      color: #f8f5ff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Capa de canvas fija para linternas / bokeh dorado */
+    #lanterns-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Contenido por encima del canvas */
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Texto con degradado dorado luminoso */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f5d88e 0%, #e8c87d 45%, #c9a14a 75%, #f5d88e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(232, 200, 125, 0.25));
+    }
+
+    /* Botón dorado elegante */
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a14a 0%, #e8c87d 50%, #f5d88e 100%);
+      color: #140a24;
+      box-shadow: 0 6px 24px rgba(232, 200, 125, 0.28);
+      transition: all 0.35s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 216, 142, 0.45);
+      filter: brightness(1.05);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Tarjetas con efecto Glassmorphism púrpura/dorado */
+    .glass-card {
+      background: rgba(30, 15, 56, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 200, 125, 0.28);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(245, 216, 142, 0.15);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(245, 216, 142, 0.55);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 200, 125, 0.12);
+    }
+
+    /* Animaciones suaves de aparición al hacer scroll */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Separador ornamental */
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(232, 200, 125, 0.65) 50%, transparent 100%);
+    }
+
+    /* Inputs personalizados */
+    .rsvp-input {
+      background: rgba(20, 10, 36, 0.65);
+      border: 1px solid rgba(232, 200, 125, 0.32);
+      color: #f8f5ff;
+      transition: all 0.25s ease;
+    }
+    .rsvp-input::placeholder {
+      color: rgba(179, 157, 219, 0.55);
+    }
+    .rsvp-input:focus {
+      outline: none;
+      border-color: #f5d88e;
+      box-shadow: 0 0 0 3px rgba(232, 200, 125, 0.18);
+      background: rgba(20, 10, 36, 0.85);
+    }
+
+    /* Radio card estilizado */
+    .radio-option input:checked + .radio-label {
+      border-color: #f5d88e;
+      background: rgba(232, 200, 125, 0.14);
+      box-shadow: 0 0 18px rgba(232, 200, 125, 0.18);
+    }
+    .radio-option input:checked + .radio-label .radio-dot {
+      border-color: #f5d88e;
+      background: #f5d88e;
+      box-shadow: 0 0 8px rgba(245, 216, 142, 0.7);
+    }
+
+    /* Brillo suave en el título */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .glow-pulse {
+      animation: gentlePulse 4s ease-in-out infinite;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140a24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 200, 125, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 216, 142, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-night-deep">
+
+  <!-- Canvas de fondo: linternas flotantes doradas y estrellas/bokeh -->
+  <canvas id="lanterns-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navegación minimalista superior -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="#inicio" class="font-script text-2xl sm:text-3xl gold-gradient-text tracking-wide">
+        E &amp; L
+      </a>
+
+      <!-- Enlaces escritorio -->
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.2em] text-lavender-light/90">
+        <a href="#cuenta-regresiva" class="hover:text-gold-light transition-colors">Fecha</a>
+        <a href="#evento" class="hover:text-gold-light transition-colors">Evento</a>
+        <a href="#itinerario" class="hover:text-gold-light transition-colors">Itinerario</a>
+        <a href="#rsvp" class="px-4 py-2 rounded-full border border-gold/50 text-gold-light hover:bg-gold/15 transition-all">
+          Confirmar
+        </a>
+      </nav>
+
+      <!-- Botón móvil minimalista -->
+      <a href="#rsvp" class="md:hidden text-xs uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full border border-gold/50 text-gold-light bg-night-deep/60 backdrop-blur-md">
+        Confirmar
+      </a>
+    </div>
+  </header>
+
+  <main class="content-layer">
+
+    <!-- ==========================================
+         1. PORTADA / HERO
+         ========================================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20 pb-16 overflow-hidden">
+      <!-- Decoraciones botánicas/florales SVG en las esquinas (inspiradas en el Save the Date) -->
+      <svg class="pointer-events-none absolute -top-4 -left-4 w-48 sm:w-72 md:w-80 opacity-65" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-10 10C40 20 85 55 110 110M15 -5C30 45 25 100 5 155M65 25C95 20 130 35 155 58" stroke="#c9a14a" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+        <path d="M35 30C20 15 10 20 18 38C25 48 38 40 35 30Z" fill="#9575cd" fill-opacity="0.55" stroke="#b39ddb" stroke-width="0.8"/>
+        <path d="M72 48C68 28 84 22 92 38C98 50 82 58 72 48Z" fill="#b39ddb" fill-opacity="0.45" stroke="#e8c87d" stroke-width="0.6"/>
+        <path d="M46 72C26 70 20 88 38 94C52 98 58 80 46 72Z" fill="#7e57c2" fill-opacity="0.5" stroke="#b39ddb" stroke-width="0.7"/>
+        <circle cx="96" cy="86" r="2.2" fill="#f5d88e"/>
+        <circle cx="132" cy="48" r="1.8" fill="#f5d88e"/>
+        <circle cx="28" cy="128" r="2" fill="#e8c87d"/>
+      </svg>
+
+      <svg class="pointer-events-none absolute -top-4 -right-4 w-48 sm:w-72 md:w-80 opacity-65 -scale-x-100" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-10 10C40 20 85 55 110 110M15 -5C30 45 25 100 5 155M65 25C95 20 130 35 155 58" stroke="#c9a14a" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+        <path d="M35 30C20 15 10 20 18 38C25 48 38 40 35 30Z" fill="#9575cd" fill-opacity="0.55" stroke="#b39ddb" stroke-width="0.8"/>
+        <path d="M72 48C68 28 84 22 92 38C98 50 82 58 72 48Z" fill="#b39ddb" fill-opacity="0.45" stroke="#e8c87d" stroke-width="0.6"/>
+        <path d="M46 72C26 70 20 88 38 94C52 98 58 80 46 72Z" fill="#7e57c2" fill-opacity="0.5" stroke="#b39ddb" stroke-width="0.7"/>
+        <circle cx="96" cy="86" r="2.2" fill="#f5d88e"/>
+        <circle cx="132" cy="48" r="1.8" fill="#f5d88e"/>
+        <circle cx="28" cy="128" r="2" fill="#e8c87d"/>
+      </svg>
+
+      <!-- Contenido central Hero -->
+      <div class="max-w-3xl mx-auto text-center reveal visible">
+        <!-- Pequeña linterna/flor dorada minimalista -->
+        <div class="flex justify-center mb-5 glow-pulse">
+          <svg class="w-10 h-10 text-gold" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="6" fill="#f5d88e" fill-opacity="0.25" stroke="#f5d88e" stroke-width="1.2"/>
+            <path d="M24 6V13M24 35V42M6 24H13M35 24H42M11.3 11.3L16.2 16.2M31.8 31.8L36.7 36.7M36.7 11.3L31.8 16.2M16.2 31.8L11.3 36.7" stroke="#e8c87d" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="uppercase tracking-[0.35em] text-xs sm:text-sm text-gold-light/90 mb-5 font-medium">
+          ¡Nos casamos!
+        </p>
+
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl gold-gradient-text leading-[1.08] mb-3 px-2">
+          Estefanía
+        </h1>
+        <p class="font-serif italic text-3xl sm:text-4xl text-gold/85 -my-1 sm:-my-2">&amp;</p>
+        <h2 class="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl gold-gradient-text leading-[1.08] mb-8 px-2">
+          Luis Gabriel
+        </h2>
+
+        <div class="ornament-line w-48 sm:w-64 mx-auto mb-6"></div>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-lavender-light/95 mb-5">
+          “Y por fin veo la luz...”
+        </p>
+
+        <p class="uppercase tracking-[0.28em] text-sm sm:text-base text-gold-light font-medium mb-10">
+          20 de febrero de 2027
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#rsvp" class="btn-gold rounded-full px-8 py-3.5 text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold w-full sm:w-auto text-center">
+            Confirmar asistencia
+          </a>
+          <a href="#evento" class="rounded-full px-8 py-3.5 text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-light border border-gold/45 hover:bg-gold/10 transition-all w-full sm:w-auto text-center">
+            Ver detalles
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicador suave de scroll -->
+      <a href="#cuenta-regresiva" aria-label="Bajar a la cuenta regresiva" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-gold/70 hover:text-gold-light transition-colors animate-bounce">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         2. CUENTA REGRESIVA INTERACTIVA
+         ========================================== -->
+    <section id="cuenta-regresiva" class="py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-lavender-light mb-3">
+          Falta muy poco para el gran día
+        </p>
+        <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl gold-gradient-text font-medium mb-10">
+          Cuenta regresiva
+        </h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div id="cd-days" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold-light font-semibold leading-none mb-2">00</div>
+            <div class="uppercase tracking-[0.22em] text-[11px] sm:text-xs text-lavender-light">Días</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div id="cd-hours" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold-light font-semibold leading-none mb-2">00</div>
+            <div class="uppercase tracking-[0.22em] text-[11px] sm:text-xs text-lavender-light">Horas</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div id="cd-minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold-light font-semibold leading-none mb-2">00</div>
+            <div class="uppercase tracking-[0.22em] text-[11px] sm:text-xs text-lavender-light">Minutos</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div id="cd-seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold-light font-semibold leading-none mb-2">00</div>
+            <div class="uppercase tracking-[0.22em] text-[11px] sm:text-xs text-lavender-light">Segundos</div>
+          </div>
+        </div>
+
+        <p class="mt-8 text-xs sm:text-sm text-lavender-light/80 font-light">
+          20 de febrero de 2027 · 3:00 PM (Hora Colombia, UTC-5)
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. DETALLES DEL EVENTO (CEREMONIA Y RECEPCIÓN)
+         ========================================== -->
+    <section id="evento" class="py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <p class="uppercase tracking-[0.3em] text-xs text-lavender-light mb-3">
+            Acompáñanos en este día especial
+          </p>
+          <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl gold-gradient-text font-medium mb-4">
+            Dónde y cuándo
+          </h3>
+          <div class="ornament-line w-40 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Tarjeta Ceremonia -->
+          <article class="glass-card rounded-3xl p-8 sm:p-10 text-center transition-all duration-300 reveal">
+            <div class="w-14 h-14 mx-auto mb-6 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center text-gold-light">
+              <!-- Icono anillos / iglesia -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m-2-2h4M6 12l6-5 6 5v9a1 1 0 01-1 1H7a1 1 0 01-1-1v-9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 22v-5a2 2 0 014 0v5"/>
+              </svg>
+            </div>
+            <p class="uppercase tracking-[0.28em] text-xs text-gold mb-2">Ceremonia</p>
+            <h4 class="font-serif text-3xl text-gold-light font-medium mb-3">3:00 PM</h4>
+            <p class="text-base sm:text-lg text-white/95 font-medium mb-2">
+              Parroquia Hospital San Vicente de Paúl
+            </p>
+            <p class="text-sm text-lavender-light/85 mb-8 leading-relaxed">
+              Medellín, Antioquia
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Parroquia+Hospital+San+Vicente+de+Paul+Medellin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] border border-gold/50 text-gold-light hover:bg-gold/15 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+              Ver en Google Maps
+            </a>
+          </article>
+
+          <!-- Tarjeta Recepción -->
+          <article class="glass-card rounded-3xl p-8 sm:p-10 text-center transition-all duration-300 reveal">
+            <div class="w-14 h-14 mx-auto mb-6 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center text-gold-light">
+              <!-- Icono copas / celebración -->
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-16h10l-1.5 6.5a3.5 3.5 0 01-7 0L7 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l.8 1.6L14.5 4l-1.2 1.2.3 1.8L12 6.2 10.4 7l.3-1.8L9.5 4l1.7-.4L12 2z"/>
+              </svg>
+            </div>
+            <p class="uppercase tracking-[0.28em] text-xs text-gold mb-2">Recepción</p>
+            <h4 class="font-serif text-3xl text-gold-light font-medium mb-3">5:00 PM</h4>
+            <p class="text-base sm:text-lg text-white/95 font-medium mb-2">
+              Salón Restrepo 9, Jardín Botánico
+            </p>
+            <p class="text-sm text-lavender-light/85 mb-8 leading-relaxed">
+              Medellín, Antioquia
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Salon+Restrepo+Jardin+Botanico+Medellin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] border border-gold/50 text-gold-light hover:bg-gold/15 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+              Ver en Google Maps
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. ITINERARIO, DRESS CODE Y DETALLES
+         ========================================== -->
+    <section id="itinerario" class="py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <p class="uppercase tracking-[0.3em] text-xs text-lavender-light mb-3">
+            Un día inolvidable
+          </p>
+          <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl gold-gradient-text font-medium mb-4">
+            Itinerario
+          </h3>
+          <div class="ornament-line w-40 mx-auto"></div>
+        </div>
+
+        <!-- Línea de tiempo minimalista -->
+        <div class="relative max-w-2xl mx-auto mb-16 reveal">
+          <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold/50 to-transparent sm:-translate-x-1/2"></div>
+
+          <!-- Paso 1 -->
+          <div class="relative flex items-start sm:items-center mb-10 sm:mb-12">
+            <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-14 sm:pl-0">
+              <p class="text-gold font-semibold tracking-[0.18em] text-xs uppercase mb-1">3:00 PM</p>
+              <h4 class="font-serif text-2xl text-gold-light mb-1">Ceremonia</h4>
+              <p class="text-sm text-lavender-light/85">Parroquia Hospital San Vicente de Paúl</p>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold-light shadow-[0_0_12px_rgba(245,216,142,0.8)] border-2 border-night-deep"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="relative flex items-start sm:items-center mb-10 sm:mb-12">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold-light shadow-[0_0_12px_rgba(245,216,142,0.8)] border-2 border-night-deep"></div>
+            <div class="sm:w-1/2 sm:pl-10 pl-14">
+              <p class="text-gold font-semibold tracking-[0.18em] text-xs uppercase mb-1">5:00 PM</p>
+              <h4 class="font-serif text-2xl text-gold-light mb-1">Recepción</h4>
+              <p class="text-sm text-lavender-light/85">Salón Restrepo 9, Jardín Botánico</p>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="relative flex items-start sm:items-center">
+            <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-14 sm:pl-0">
+              <p class="text-gold font-semibold tracking-[0.18em] text-xs uppercase mb-1">A continuación</p>
+              <h4 class="font-serif text-2xl text-gold-light mb-1">Cena y Celebración</h4>
+              <p class="text-sm text-lavender-light/85">Brindis, música y una noche mágica juntos</p>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold-light shadow-[0_0_12px_rgba(245,216,142,0.8)] border-2 border-night-deep"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+        </div>
+
+        <!-- Dress code y Lluvia de sobres -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <div class="glass-card rounded-3xl p-7 sm:p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full border border-gold/35 bg-gold/10 flex items-center justify-center text-gold-light">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6L7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3z"/>
+              </svg>
+            </div>
+            <p class="uppercase tracking-[0.25em] text-xs text-gold mb-2">Código de vestimenta</p>
+            <h4 class="font-serif text-2xl sm:text-3xl text-gold-light mb-2">Elegante / Formal</h4>
+            <p class="text-sm text-lavender-light/85 leading-relaxed">
+              Queremos que disfrutes y te sientas increíble en esta noche especial.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-7 sm:p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full border border-gold/35 bg-gold/10 flex items-center justify-center text-gold-light">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <p class="uppercase tracking-[0.25em] text-xs text-gold mb-2">Detalle opcional</p>
+            <h4 class="font-serif text-2xl sm:text-3xl text-gold-light mb-2">Lluvia de sobres</h4>
+            <p class="text-sm text-lavender-light/85 leading-relaxed">
+              Tu presencia es nuestro mejor regalo. Si deseas tener un detalle adicional con nosotros, habrá un espacio para lluvia de sobres.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. FORMULARIO RSVP
+         ========================================== -->
+    <section id="rsvp" class="py-20 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 reveal">
+          <div class="text-center mb-9">
+            <p class="uppercase tracking-[0.3em] text-xs text-gold mb-3">
+              Confirmación de asistencia
+            </p>
+            <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl gold-gradient-text font-medium mb-3">
+              ¿Nos acompañas?
+            </h3>
+            <p class="text-sm text-lavender-light/85">
+              Por favor confírmanos tu asistencia y cuéntanos si tienes alguna restricción alimentaria.
+            </p>
+          </div>
+
+          <!--
+            NOTA PARA PUBLICAR (Google Sheets / Formspree gratis):
+            Actualmente este formulario guarda las confirmaciones en localStorage del navegador
+            para que puedas probarlo al instante y exportar a CSV.
+
+            Para recibir las confirmaciones desde cualquier celular en tiempo real GRATIS:
+            1. Opción Formspree: crea una cuenta en https://formspree.io, crea un formulario y
+               descomenta el fetch() hacia tu endpoint en el bloque <script> al final.
+            2. Opción Google Sheets: usa Google Apps Script publicado como Web App y pega la URL
+               en la constante GOOGLE_SHEETS_ENDPOINT del script.
+          -->
+
+          <form id="rsvp-form" class="space-y-6" novalidate>
+            <!-- Nombre completo -->
+            <div>
+              <label for="rsvp-name" class="block text-xs uppercase tracking-[0.2em] text-gold-light mb-2">
+                Nombre completo <span class="text-gold">*</span>
+              </label>
+              <input
+                type="text"
+                id="rsvp-name"
+                name="nombre"
+                required
+                placeholder="Ej: Laura Martínez Gómez"
+                class="rsvp-input w-full rounded-xl px-4 py-3.5 text-sm sm:text-base"
+              />
+            </div>
+
+            <!-- Confirmación -->
+            <div>
+              <span class="block text-xs uppercase tracking-[0.2em] text-gold-light mb-3">
+                Confirmación <span class="text-gold">*</span>
+              </span>
+              <div class="grid grid-cols-1 gap-3">
+                <label class="radio-option cursor-pointer block">
+                  <input type="radio" name="asistencia" value="Sí, asistiré con mucha alegría" class="sr-only" required checked />
+                  <div class="radio-label flex items-center gap-3.5 rounded-xl border border-gold/30 bg-night-deep/50 px-4 py-3.5 transition-all">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-gold/60 shrink-0 transition-all"></span>
+                    <span class="text-sm sm:text-base text-white/95">Sí, asistiré con mucha alegría</span>
+                  </div>
+                </label>
+
+                <label class="radio-option cursor-pointer block">
+                  <input type="radio" name="asistencia" value="Lamentablemente no podré asistir" class="sr-only" required />
+                  <div class="radio-label flex items-center gap-3.5 rounded-xl border border-gold/30 bg-night-deep/50 px-4 py-3.5 transition-all">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-gold/60 shrink-0 transition-all"></span>
+                    <span class="text-sm sm:text-base text-white/90">Lamentablemente no podré asistir</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Restricción alimentaria -->
+            <div>
+              <label for="rsvp-diet" class="block text-xs uppercase tracking-[0.2em] text-gold-light mb-2">
+                Restricción alimentaria
+              </label>
+              <textarea
+                id="rsvp-diet"
+                name="restriccion"
+                rows="3"
+                placeholder="Ej: vegetariano, sin gluten, alergia a mariscos, o ninguna"
+                class="rsvp-input w-full rounded-xl px-4 py-3 text-sm sm:text-base resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Mensaje de error inline -->
+            <p id="rsvp-error" class="hidden text-xs sm:text-sm text-rose-300 bg-rose-950/50 border border-rose-400/30 rounded-xl px-4 py-2.5 text-center"></p>
+
+            <!-- Botón de envío -->
+            <button
+              type="submit"
+              id="rsvp-submit"
+              class="btn-gold w-full rounded-full py-4 text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold flex items-center justify-center gap-2"
+            >
+              <span id="btn-text">Enviar confirmación</span>
+              <svg id="btn-spinner" class="hidden animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Mensaje de confirmación mágico -->
+          <div id="rsvp-success" class="hidden text-center py-6">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-gold/50 bg-gold/15 flex items-center justify-center text-gold-light shadow-[0_0_24px_rgba(245,216,142,0.28)]">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+              </svg>
+            </div>
+            <h4 class="font-script text-4xl sm:text-5xl gold-gradient-text mb-3">¡Gracias por confirmar!</h4>
+            <p id="success-message" class="text-sm sm:text-base text-lavender-light/95 mb-7 leading-relaxed max-w-md mx-auto"></p>
+            <button
+              type="button"
+              id="btn-new-rsvp"
+              class="rounded-full px-6 py-2.5 text-xs uppercase tracking-[0.18em] border border-gold/45 text-gold-light hover:bg-gold/10 transition-all"
+            >
+              Registrar otra persona
+            </button>
+          </div>
+
+          <!-- Panel sutil para los novios (ver guardados en localStorage / exportar CSV) -->
+          <div class="mt-10 pt-6 border-t border-gold/20 flex flex-wrap items-center justify-between gap-3 text-xs text-lavender-light/75">
+            <span id="saved-count">0 confirmaciones guardadas en este dispositivo</span>
+            <div class="flex items-center gap-3">
+              <button type="button" id="btn-toggle-list" class="hover:text-gold-light underline underline-offset-4 transition-colors">
+                Ver lista
+              </button>
+              <button type="button" id="btn-export-csv" class="hover:text-gold-light underline underline-offset-4 transition-colors">
+                Exportar CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="rsvp-list-panel" class="hidden mt-4 max-h-60 overflow-y-auto rounded-2xl bg-night-deep/70 border border-gold/20 p-4 space-y-2.5 text-xs">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. FOOTER ROMÁNTICO
+         ========================================== -->
+    <footer class="pt-12 pb-16 px-4 text-center">
+      <div class="ornament-line w-48 mx-auto mb-8"></div>
+      <p class="font-script text-5xl sm:text-6xl gold-gradient-text mb-3">E &amp; L</p>
+      <p class="uppercase tracking-[0.35em] text-xs sm:text-sm text-gold-light/90 mb-4">20.02.2027</p>
+      <p class="font-serif italic text-base sm:text-lg text-lavender-light/80 max-w-md mx-auto">
+        “Y por fin veo la luz, y es como si la niebla se hubiera disipado.”
+      </p>
+    </footer>
+  </main>
+
+  <!-- ==========================================
+       JAVASCRIPT: ANIMACIÓN, CUENTA REGRESIVA Y RSVP
+       ========================================== -->
+  <script>
+    /* --------------------------------------------------
+       1. CANVAS DE LINTERNAS FLOTANTES DORADAS Y ESTRELLAS
+       -------------------------------------------------- */
+    (function initLanterns() {
+      const canvas = document.getElementById('lanterns-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let lanterns = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createStars(count) {
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random() * 0.65 + 0.15,
+            twinkleSpeed: Math.random() * 0.018 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function createLantern(initial) {
+        const size = Math.random() * 8 + 4;
+        return {
+          x: Math.random() * width,
+          y: initial ? Math.random() * height : height + 40,
+          size: size,
+          speedY: Math.random() * 0.38 + 0.18,
+          driftX: Math.random() * 0.4 + 0.15,
+          phase: Math.random() * Math.PI * 2,
+          opacity: Math.random() * 0.45 + 0.25,
+        };
+      }
+
+      function initParticles() {
+        const starCount = Math.min(90, Math.floor((width * height) / 14000));
+        const lanternCount = width < 640 ? 18 : 28;
+        createStars(starCount);
+        lanterns = Array.from({ length: lanternCount }, () => createLantern(true));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Dibujar estrellas titilantes
+        for (const s of stars) {
+          s.phase += s.twinkleSpeed;
+          const a = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 216, 142, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // Dibujar linternas/bokeh flotantes doradas ascendiendo
+        for (let i = 0; i < lanterns.length; i++) {
+          const l = lanterns[i];
+          l.y -= l.speedY;
+          l.phase += 0.012;
+          l.x += Math.sin(l.phase) * l.driftX;
+
+          // Halo radial cálido
+          const gradient = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.size * 3.2);
+          gradient.addColorStop(0, `rgba(255, 232, 165, ${(l.opacity * 0.95).toFixed(3)})`);
+          gradient.addColorStop(0.35, `rgba(232, 200, 125, ${(l.opacity * 0.38).toFixed(3)})`);
+          gradient.addColorStop(1, 'rgba(232, 200, 125, 0)');
+
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.size * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+
+          // Núcleo sutil tipo linterna
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.size * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 244, 206, ${(l.opacity * 0.95).toFixed(3)})`;
+          ctx.fill();
+
+          if (l.y < -50) {
+            lanterns[i] = createLantern(false);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        initParticles();
+      });
+
+      if (document.readyState === 'complete') {
+        resize();
+        initParticles();
+        animate();
+      } else {
+        window.addEventListener('load', () => {
+          resize();
+          initParticles();
+          animate();
+        });
+      }
+    })();
+
+    /* --------------------------------------------------
+       2. NAVBAR GLASS AL HACER SCROLL + REVEAL ANIMATIONS
+       -------------------------------------------------- */
+    (function initUI() {
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('bg-night-deep/80', 'backdrop-blur-md', 'border-b', 'border-gold/15');
+        } else {
+          navbar.classList.remove('bg-night-deep/80', 'backdrop-blur-md', 'border-b', 'border-gold/15');
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    })();
+
+    /* --------------------------------------------------
+       3. CUENTA REGRESIVA (20 Feb 2027, 3:00 PM UTC-5)
+       -------------------------------------------------- */
+    (function initCountdown() {
+      const targetDate = new Date('2027-02-20T15:00:00-05:00').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function update() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      update();
+      setInterval(update, 1000);
+    })();
+
+    /* --------------------------------------------------
+       4. FORMULARIO RSVP + LOCALSTORAGE + EXPORTACIÓN CSV
+       -------------------------------------------------- */
+    (function initRSVP() {
+      const STORAGE_KEY = 'rsvp_estefania_luis_2027';
+
+      // OPCIONAL: Pega aquí tu URL de Formspree o Google Apps Script para guardar en la nube gratis
+      const EXTERNAL_ENDPOINT = '';
+
+      const form = document.getElementById('rsvp-form');
+      const nameInput = document.getElementById('rsvp-name');
+      const dietInput = document.getElementById('rsvp-diet');
+      const errorBox = document.getElementById('rsvp-error');
+      const submitBtn = document.getElementById('rsvp-submit');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+
+      const successBox = document.getElementById('rsvp-success');
+      const successMsg = document.getElementById('success-message');
+      const btnNewRsvp = document.getElementById('btn-new-rsvp');
+
+      const savedCount = document.getElementById('saved-count');
+      const btnToggleList = document.getElementById('btn-toggle-list');
+      const btnExportCsv = document.getElementById('btn-export-csv');
+      const listPanel = document.getElementById('rsvp-list-panel');
+
+      function getRecords() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveRecords(records) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        renderStatsAndList();
+      }
+
+      function renderStatsAndList() {
+        const records = getRecords();
+        savedCount.textContent =
+          records.length === 1
+            ? '1 confirmación guardada en este dispositivo'
+            : `${records.length} confirmaciones guardadas en este dispositivo`;
+
+        if (records.length === 0) {
+          listPanel.innerHTML = '<p class="text-lavender-light/60 text-center py-2">Aún no hay confirmaciones registradas.</p>';
+          return;
+        }
+
+        listPanel.innerHTML = records
+          .slice()
+          .reverse()
+          .map(
+            (r) => `
+              <div class="border-b border-gold/15 pb-2 last:border-b-0 last:pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-gold-light">${escapeHtml(r.nombre)}</span>
+                  <span class="text-[11px] text-lavender-light/70">${escapeHtml(r.fecha)}</span>
+                </div>
+                <p class="text-white/90 mt-0.5">${escapeHtml(r.asistencia)}</p>
+                <p class="text-lavender-light/75 mt-0.5">Restricción: ${escapeHtml(r.restriccion || 'Ninguna')}</p>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = String(text);
+        return div.innerHTML;
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+
+        const nombre = nameInput.value.trim();
+        const selected = form.querySelector('input[name="asistencia"]:checked');
+        const asistencia = selected ? selected.value : '';
+        const restriccion = dietInput.value.trim() || 'Ninguna';
+
+        if (!nombre) {
+          showError('Por favor ingresa tu nombre completo para confirmar.');
+          nameInput.focus();
+          return;
+        }
+
+        // Estado de carga
+        submitBtn.disabled = true;
+        btnText.textContent = 'Enviando...';
+        btnSpinner.classList.remove('hidden');
+
+        const record = {
+          nombre,
+          asistencia,
+          restriccion,
+          fecha: new Date().toLocaleDateString('es-CO', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          }),
+        };
+
+        try {
+          if (EXTERNAL_ENDPOINT) {
+            await fetch(EXTERNAL_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(record),
+            });
+          } else {
+            // Pequeña pausa estética en modo local
+            await new Promise((resolve) => setTimeout(resolve, 650));
+          }
+
+          const records = getRecords();
+          records.push(record);
+          saveRecords(records);
+
+          successMsg.textContent = asistencia.startsWith('Sí')
+            ? `¡Qué alegría, ${nombre}! Hemos guardado tu confirmación. Te esperamos el 20 de febrero de 2027 para celebrar juntos esta noche mágica.`
+            : `Gracias por avisarnos, ${nombre}. Te tendremos muy presente en nuestros corazones en este día tan especial.`;
+
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+          form.reset();
+        } catch (err) {
+          showError('Ocurrió un inconveniente al enviar tu confirmación. Por favor intenta nuevamente.');
+        } finally {
+          submitBtn.disabled = false;
+          btnText.textContent = 'Enviar confirmación';
+          btnSpinner.classList.add('hidden');
+        }
+      });
+
+      btnNewRsvp.addEventListener('click', () => {
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      btnToggleList.addEventListener('click', () => {
+        listPanel.classList.toggle('hidden');
+        btnToggleList.textContent = listPanel.classList.contains('hidden') ? 'Ver lista' : 'Ocultar lista';
+      });
+
+      btnExportCsv.addEventListener('click', () => {
+        const records = getRecords();
+        if (records.length === 0) {
+          showError('Aún no hay confirmaciones para exportar.');
+          return;
+        }
+        errorBox.classList.add('hidden');
+
+        const header = ['Nombre', 'Asistencia', 'Restricción Alimentaria', 'Fecha'];
+        const rows = records.map((r) => [r.nombre, r.asistencia, r.restriccion, r.fecha]);
+        const csvContent = [header, ...rows]
+          .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+          .join('\n');
+
+        const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'confirmaciones-boda-estefania-luis.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+
+      renderStatsAndList();
+    })();
+  </script>
+</body>
+</html>
